@@ -306,6 +306,32 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .sig i{font-style:normal;opacity:.5}
 body{padding-bottom:34px} /* şerit son satırı kapatmasın */
 </style>
+<!-- ===== TEMA · Giray Akademi (araclar/tema_uygula.py yazar, elle düzeltilmez) ===== -->
+<style>
+@media (prefers-color-scheme:dark){
+.ar{color:#d8cabb}.top{background:rgba(15,28,23,0.92)}.brand-mark{color:#10211a}h1,h2,h3,h4{color:#efe9da}blockquote{background:#24382f;color:#efe9da}.hero p.lead{color:#efe9da}.u-card.done .u-no{color:#10211a}.side a.on .n{color:#10211a}.strip a.on .n{color:#10211a}.u-lead{color:#efe9da}.box.key{background:#24382f;border-color:#395b46}.box.note{background:#24382f;border-color:#5f4a35}table.t th{background:#24382f;color:#efe9da}ol.steps li::before{color:#10211a}.tree .node.root{color:#10211a}.tree .node.s{background:#24382f}.opt{background:#1b2e26}.opt.right .l{color:#10211a}.opt.wrong .l{color:#10211a}.expl{background:#24382f}.btn{color:#10211a}.chip.on{color:#10211a}.tf-btns button{background:#1b2e26}.tf-btns button.right{color:#10211a}.tf-btns button.wrong{color:#10211a}.m-item{background:#1b2e26}.fc-face.back{background:#24382f;border-color:#395b46}.fc-term{color:#efe9da}.case-text{background:#24382f;border:1px solid #5f5035}textarea{background:#1b2e26}.kp{background:#1b2e26}.iv-list button{background:#1b2e26}.crumb .pmark{background:#39311d;color:#afe4d1;border:1px solid #5f5335}.sig b{color:#afe4d1}html .rep{color:#efe9da}html .rep:hover,html .rep:focus{border-color:#5f5335}html .rep.on{color:#e8b5ab}html .bld-lbtn.has{color:#e8b5ab!important}html .bld-box{background:#1b2e26;color:#efe9da;border:1px solid #5f5335}html .bld-box h3{color:#afe4d1}html .bld-loc{color:#efe9da}html .bld-q{background:#24382f}html .bld-box textarea{border:1px solid #5f5335;background:#24382f;color:#efe9da}html .bld-btns button,html .bld-btns a{border:1px solid #5f5335;background:#24382f;color:#efe9da}html .bld-btns .pri{border-color:#64b498}html .bld-hint{color:#efe9da}html .bld-msg{color:#b2e1d0}html .bld-list li{border:1px solid #5f5335}html .bld-list li small{color:#efe9da}html .bld-list li button{color:#efe9da}
+}
+/* Ortak renkler. Değişken adları derslere göre farklıdır; olmayanlar etkisizdir. */
+:root{--muted:#5d645c;--altin-yazi:#7a5c1e;--f:#1f5a45;--h:#7a4a1f;--t:#2f5f8a;--a:#7b2f3f;--kahraman:#1f5a45;--dugme:#1f5a45;--dugme-yazi:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--paper:#0f1c17;--card:#182a22;--ink:#efe9da;--muted:#a9b6ac;--line:#2b4338;--green:#8fcfb2;--green-2:#6fb797;--green-soft:#1f3d32;--gold:#d8b45a;--gold-soft:#372f1a;--red:#ee9a86;--red-soft:#42241d;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+--altin-yazi:#e6c878;--f:#8fcfb2;--h:#e2ab74;--t:#8fb8e0;--a:#eb9ea6;--kahraman:#1d3a2f;--dugme:#e0b95a;--dugme-yazi:#1b1605;color-scheme:dark}
+html .csep{color:#7d9789}
+.btn:not(.sec):not(.red):not(.ghost):not(.soft),.study-cta{background:var(--dugme);color:var(--dugme-yazi)}
+.btn:not(.sec):not(.red):not(.ghost):not(.soft):hover,.study-cta:hover{background:#ebcb7c}
+.study-cta h3,.study-cta p{color:inherit}.study-cta .ico{background:rgba(0,0,0,.12)}
+.ga .mark{background:var(--kahraman)}
+.tbl thead th,.tbl thead th b{background:var(--kahraman);color:#fbf6e8}
+mark{background:#6b5620;color:#fff}
+.row b,.explain b{color:var(--green)}
+}
+:root{--paper:#f7f3ea;--card:#fffdf8;--line:#e3dccb;--accent:#1f5a45;--accent-soft:#e4efe8;--gold:#b08a3e}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--paper:#0f1c17;--card:#182a22;--ink:#efe9da;--muted:#a9b6ac;--line:#2b4338;--line2:#22382e;--accent:#8fcfb2;--accent-soft:#1f3d32;--accent2:#e2ab74;--accent2-soft:#3a2a1a;--good:#7fd3a0;--good-soft:#1d3a2a;--bad:#f0a08f;--bad-soft:#42241d}
+.btn.ghost{background:transparent;color:var(--accent)}.btn.warm{background:var(--accent2);color:#10211a}
+}
+</style>
+<!-- ===== /TEMA ===== -->
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -336,6 +362,8 @@ const MAD={test:'Test',dy:'Doğru–yanlış',eslestir:'Eşleştirme',kartlar:'B
 function yerAdi(h){let m;if((m=h.match(/^unite-(\d+)$/)))return m[1]+'. ünite';if(h==='sinav')return 'Sınav merkezi';if((m=h.match(/^sinav-(\w+)$/)))return 'Sınav · '+(MAD[m[1]]||m[1]);return 'Ana sayfa'}
 function ozet(aktif){if(typeof gaOzet!=='function')return;const n=Object.keys(progress).length,dy=store.get('dy',{d:0,y:0}),h=location.hash.slice(1)||'ana';gaOzet({bitti:n/UNITS.length,etiket:n+'/'+UNITS.length+' ünite testi',d:dy.d,y:dy.y,kart:store.get('known',[]).length,yer:{ad:yerAdi(h),url:'/madhal/#'+h},aktif:!!aktif})}
 function say(ok){const dy=store.get('dy',{d:0,y:0});ok?dy.d++:dy.y++;store.set('dy',dy);ozet(true)}
+function tekrarla(no,q,ok){if(typeof gaYanlis==='function')gaYanlis(no,ok,()=>({s:esc(q.q),o:q.o.map(esc),d:q.a,x:esc(q.e||''),y:q.u?q.u+'. ünite':'Sınav',u:q.u?'/madhal/#unite-'+q.u:'/madhal/#sinav'}))}
+window.gaKaydet=(no,ok)=>{if(typeof gaYanlis==='function')gaYanlis(no,ok,()=>{try{return JSON.parse(localStorage.getItem('ga_tekrar')).medhal.q[no]}catch(e){return null}});say(ok)};
 function alt(b){if(typeof gaAltGizle==='function')gaAltGizle(b)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -407,7 +435,7 @@ function renderUnitQuiz(u0){
    qe.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(+x.dataset.j===q.a)x.classList.add('right')});
    if(!ok)b.classList.add('wrong');
    qe.insertAdjacentHTML('beforeend',`<div class="expl ${ok?'ok':'no'}"><b>${ok?'Doğru.':'Yanlış.'}</b>${esc(q.e)}</div>`);
-   answered++; if(ok)score++; say(ok);
+   answered++; if(ok)score++; tekrarla('t:'+q.q,Object.assign({u:u.no},q),ok); say(ok);
    if(answered===u.quiz.length){
     const prevBest=progress[u.id]; if(!prevBest||score>=prevBest.s){progress[u.id]={s:score,t:u.quiz.length};store.set('progress',progress)}
     const sb=$('#sb'); sb.style.display='flex';
@@ -473,7 +501,7 @@ function playTest(qs){
   <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="fb"></div></div>`;
   ex.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-   const j=+b.dataset.j, ok=j===q.a; if(ok)score++; else wrong.push({q,j}); say(ok);
+   const j=+b.dataset.j, ok=j===q.a; if(ok)score++; else wrong.push({q,j}); tekrarla('t:'+q.q,q,ok); say(ok);
    ex.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('right')}); if(!ok)b.classList.add('wrong');
    $('#fb').innerHTML=`<div class="expl ${ok?'ok':'no'}"><b>${ok?'Doğru.':'Yanlış.'}</b>${esc(q.e)}</div><div style="margin-top:16px;text-align:right"><button class="btn" id="nx">${i+1<qs.length?'Sonraki soru →':'Sonucu gör'}</button></div>`;
    $('#nx').onclick=()=>{i++; i<qs.length?show():end()}; $('#nx').focus();
